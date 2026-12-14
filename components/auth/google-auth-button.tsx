@@ -26,7 +26,12 @@ function GoogleIcon() {
 export function GoogleAuthButton() {
   // TODO(step-2): wire to authClient.signIn.social({ provider: "google" })
   return (
-    <Button type="button" variant="outline" className="w-full" size="lg">
+    <Button
+      type="button"
+      variant="outline"
+      className="w-full min-w-0"
+      size="lg"
+    >
       <GoogleIcon />
       Continue with Google
     </Button>

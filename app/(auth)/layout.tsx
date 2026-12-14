@@ -49,7 +49,7 @@ export default function AuthLayout({
 }>) {
   return (
     <div className="grid min-h-svh lg:grid-cols-[1.05fr_1fr]">
-      <aside className="relative hidden overflow-hidden bg-[#211510] text-[#FFF7ED] lg:flex">
+      <aside className="relative hidden min-w-0 overflow-hidden bg-[#211510] text-[#FFF7ED] lg:flex">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 opacity-60"
@@ -67,11 +67,11 @@ export default function AuthLayout({
           aria-hidden
           className="pointer-events-none absolute -top-24 right-0 size-64 rounded-full bg-[#F2B705]/10 blur-3xl"
         />
-        <div className="relative flex w-full flex-col justify-between p-10 xl:p-14">
+        <div className="relative flex w-full min-w-0 flex-col justify-between p-8 xl:p-14">
           <BrandMark />
           <div className="max-w-lg">
             <h1
-              className={`${fraunces.className} text-5xl leading-[1.05] font-semibold tracking-tight xl:text-6xl`}
+              className={`${fraunces.className} text-4xl leading-[1.05] font-semibold tracking-tight text-balance min-[1100px]:text-5xl xl:text-6xl`}
             >
               Hot from the oven, straight to your door.
             </h1>
@@ -85,7 +85,7 @@ export default function AuthLayout({
                   <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-white/5 ring-1 ring-white/10">
                     <perk.icon className="size-4 text-[#F2B705]" aria-hidden />
                   </span>
-                  <span>
+                  <span className="min-w-0">
                     <span className="block text-sm font-medium">
                       {perk.title}
                     </span>
@@ -102,8 +102,8 @@ export default function AuthLayout({
           </p>
         </div>
       </aside>
-      <main className="flex flex-col bg-orange-50/60 dark:bg-background">
-        <div className="p-6 lg:hidden">
+      <main className="flex w-full min-w-0 flex-col bg-orange-50/60 dark:bg-background">
+        <div className="px-4 pt-5 pb-2 sm:px-6 sm:pt-6 lg:hidden">
           <div className="flex items-center gap-3">
             <span className="flex size-9 items-center justify-center rounded-lg bg-[#E4572E] text-white">
               <Pizza className="size-4" aria-hidden />
@@ -118,8 +118,8 @@ export default function AuthLayout({
             </span>
           </div>
         </div>
-        <div className="flex flex-1 items-center justify-center px-4 pb-10 sm:px-6">
-          <div className="w-full max-w-[420px] duration-500 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2">
+        <div className="flex flex-1 items-center justify-center px-3 pb-8 sm:px-6 sm:pb-10">
+          <div className="w-full max-w-[420px] min-w-0 duration-500 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2">
             {children}
           </div>
         </div>

@@ -11,7 +11,7 @@ export function PasswordInput({ className, ...props }: PasswordInputProps) {
   const [visible, setVisible] = React.useState(false)
 
   return (
-    <div className="relative">
+    <div className="relative w-full min-w-0">
       <Lock
         aria-hidden
         className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
