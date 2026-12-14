@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import Link from "next/link"
-import { ChefHat, Mail, User, UtensilsCrossed } from "lucide-react"
+import { ChefHat, Mail, ShieldCheck, User, UtensilsCrossed } from "lucide-react"
 
 import { GoogleAuthButton } from "@/components/auth/google-auth-button"
 import { IconInput } from "@/components/auth/icon-input"
@@ -29,6 +29,7 @@ import { Separator } from "@/components/ui/separator"
 const roleCopy = {
   customer: "Order from local pizzerias in minutes — no storefront needed.",
   vendor: "Sell your slices — set up a PizzaHub vendor storefront.",
+  admin: "Manage the marketplace — full PizzaHub administration access.",
 } as const
 
 type Role = keyof typeof roleCopy
@@ -92,7 +93,11 @@ export default function SignUpPage() {
               defaultValue="customer"
               value={role}
               onValueChange={(value) => {
-                if (value === "customer" || value === "vendor") {
+                if (
+                  value === "customer" ||
+                  value === "vendor" ||
+                  value === "admin"
+                ) {
                   setRole(value)
                 }
               }}
@@ -108,6 +113,10 @@ export default function SignUpPage() {
                 <SelectItem value="vendor">
                   <ChefHat aria-hidden />
                   Vendor
+                </SelectItem>
+                <SelectItem value="admin">
+                  <ShieldCheck aria-hidden />
+                  Admin
                 </SelectItem>
               </SelectContent>
             </Select>
