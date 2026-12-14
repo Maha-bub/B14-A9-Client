@@ -65,6 +65,54 @@ export async function signUpAction(formData: FormData) {
   redirect("/?toast=registered")
 }
 
+function withToastParam(callback: string, key: string) {
+  const url = new URL(callback, "http://localhost:3000")
+  if (url.pathname !== "/") {
+    return callback
+  }
+  url.searchParams.set("toast", key)
+  return `${url.pathname}${url.search}`
+}
+
+export async function googleSignInAction(formData: FormData) {
+  const data = toRecord(formData)
+  const callbackURL = getSafeCallbackUrl(data.callbackURL)
+  const returnPath = data.returnPath === "/sign-up" ? "/sign-up" : "/sign-in"
+
+  let googleUrl: string | undefined
+
+  try {
+    const result = await auth.api.signInSocial({
+      body: {
+        provider: "google",
+        callbackURL: withToastParam(callbackURL, "signed-in"),
+        newUserCallbackURL: withToastParam(callbackURL, "registered"),
+        errorCallbackURL: `${returnPath}?error=${encodeURIComponent(
+          "Google sign-in failed. Please try again."
+        )}`,
+      },
+      headers: await headers(),
+    })
+    googleUrl = result.url
+  } catch (error) {
+    redirect(
+      `${returnPath}?error=${encodeURIComponent(
+        getErrorMessage(error, "Google sign-in failed. Please try again.")
+      )}`
+    )
+  }
+
+  if (!googleUrl) {
+    redirect(
+      `${returnPath}?error=${encodeURIComponent(
+        "Google sign-in failed. Please try again."
+      )}`
+    )
+  }
+
+  redirect(googleUrl)
+}
+
 export async function signInAction(formData: FormData) {
   const data = toRecord(formData)
   const callbackUrl = getSafeCallbackUrl(data.callbackURL)

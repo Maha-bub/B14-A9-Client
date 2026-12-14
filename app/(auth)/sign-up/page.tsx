@@ -62,7 +62,7 @@ export default async function SignUpPage({
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4 sm:space-y-5">
-        <GoogleAuthButton />
+        <GoogleAuthButton returnPath="/sign-up" />
         <div className="flex items-center gap-3">
           <Separator className="min-w-0 flex-1" />
           <span className="shrink-0 text-xs whitespace-nowrap text-muted-foreground">

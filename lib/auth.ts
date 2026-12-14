@@ -19,6 +19,7 @@ export const auth = betterAuth({
         type: ["customer", "vendor", "admin"],
         required: true,
         input: true,
+        defaultValue: "customer",
       },
     },
   },
@@ -26,18 +27,18 @@ export const auth = betterAuth({
     user: {
       create: {
         before: async (user) => {
-          const requestedRole = user.requestedRole
+          // Social sign-ups supply no requestedRole; default to customer.
+          const requestedRole =
+            user.requestedRole === "vendor" || user.requestedRole === "admin"
+              ? user.requestedRole
+              : "customer"
 
           return {
             data: {
               ...user,
+              requestedRole,
               // Grant the requested role directly (customer / vendor / admin).
-              role:
-                requestedRole === "vendor"
-                  ? "vendor"
-                  : requestedRole === "admin"
-                    ? "admin"
-                    : "customer",
+              role: requestedRole,
             },
           }
         },

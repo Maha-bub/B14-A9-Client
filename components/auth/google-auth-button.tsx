@@ -1,4 +1,5 @@
-import { Button } from "@/components/ui/button"
+import { googleSignInAction } from "@/app/(auth)/actions"
+import { GoogleSubmitButton } from "@/components/auth/google-submit-button"
 
 function GoogleIcon() {
   return (
@@ -23,17 +24,23 @@ function GoogleIcon() {
   )
 }
 
-export function GoogleAuthButton() {
-  // TODO(step-2): wire to authClient.signIn.social({ provider: "google" })
+type GoogleAuthButtonProps = {
+  callbackURL?: string
+  returnPath?: "/sign-in" | "/sign-up"
+}
+
+export function GoogleAuthButton({
+  callbackURL = "/",
+  returnPath = "/sign-in",
+}: GoogleAuthButtonProps) {
   return (
-    <Button
-      type="button"
-      variant="outline"
-      className="w-full min-w-0"
-      size="lg"
-    >
-      <GoogleIcon />
-      Continue with Google
-    </Button>
+    <form action={googleSignInAction}>
+      <input type="hidden" name="callbackURL" value={callbackURL} />
+      <input type="hidden" name="returnPath" value={returnPath} />
+      <GoogleSubmitButton>
+        <GoogleIcon />
+        Continue with Google
+      </GoogleSubmitButton>
+    </form>
   )
 }
