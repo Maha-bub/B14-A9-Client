@@ -1,13 +1,22 @@
-"use client"
-
-import * as React from "react"
+import { headers } from "next/headers"
 import Link from "next/link"
-import { ChefHat, Mail, ShieldCheck, User, UtensilsCrossed } from "lucide-react"
+import { redirect } from "next/navigation"
+import {
+  ChefHat,
+  Mail,
+  ShieldCheck,
+  TriangleAlert,
+  User,
+  UtensilsCrossed,
+} from "lucide-react"
 
+import { signUpAction } from "../actions"
+import { AuthToast } from "@/components/auth/auth-toast"
 import { GoogleAuthButton } from "@/components/auth/google-auth-button"
 import { IconInput } from "@/components/auth/icon-input"
 import { PasswordInput } from "@/components/auth/password-input"
-import { Button } from "@/components/ui/button"
+import { SubmitButton } from "@/components/auth/submit-button"
+import { Alert, AlertDescription } from "@/components/ui/alert"
 import {
   Card,
   CardContent,
@@ -25,21 +34,21 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { Separator } from "@/components/ui/separator"
+import { auth } from "@/lib/auth"
 
-const roleCopy = {
-  customer: "Order from local pizzerias in minutes — no storefront needed.",
-  vendor: "Sell your slices — set up a PizzaHub vendor storefront.",
-  admin: "Manage the marketplace — full PizzaHub administration access.",
-} as const
+export default async function SignUpPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ error?: string | string[] }>
+}) {
+  const params = await searchParams
+  const error = typeof params.error === "string" ? params.error : undefined
 
-type Role = keyof typeof roleCopy
-
-export default function SignUpPage() {
-  const [role, setRole] = React.useState<Role>("customer")
-
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    // TODO(step-2): authClient.signUp.email({ name, email, password, requestedRole: role })
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  })
+  if (session) {
+    redirect("/")
   }
 
   return (
@@ -61,7 +70,20 @@ export default function SignUpPage() {
           </span>
           <Separator className="min-w-0 flex-1" />
         </div>
-        <form onSubmit={handleSubmit} className="space-y-4">
+        {error && (
+          <>
+            <Alert variant="destructive">
+              <TriangleAlert aria-hidden />
+              <AlertDescription>{error}</AlertDescription>
+            </Alert>
+            <AuthToast
+              type="error"
+              title="Sign-up failed"
+              description={error}
+            />
+          </>
+        )}
+        <form action={signUpAction} className="space-y-4">
           <div className="space-y-2">
             <Label htmlFor="name">Full name</Label>
             <IconInput
@@ -88,20 +110,7 @@ export default function SignUpPage() {
           </div>
           <div className="space-y-2">
             <Label htmlFor="role">I am a</Label>
-            <Select
-              name="requestedRole"
-              defaultValue="customer"
-              value={role}
-              onValueChange={(value) => {
-                if (
-                  value === "customer" ||
-                  value === "vendor" ||
-                  value === "admin"
-                ) {
-                  setRole(value)
-                }
-              }}
-            >
+            <Select name="requestedRole" defaultValue="customer">
               <SelectTrigger id="role" className="h-10 w-full min-w-0">
                 <SelectValue placeholder="Select your role" />
               </SelectTrigger>
@@ -121,7 +130,8 @@ export default function SignUpPage() {
               </SelectContent>
             </Select>
             <p className="text-xs leading-relaxed text-muted-foreground">
-              {roleCopy[role]}
+              Customers order from local pizzerias, vendors sell their slices,
+              admins manage PizzaHub.
             </p>
           </div>
           <div className="space-y-2">
@@ -136,7 +146,7 @@ export default function SignUpPage() {
             />
           </div>
           <div className="flex items-start gap-2.5">
-            <Checkbox id="terms" className="mt-0.5" />
+            <Checkbox id="terms" name="terms" className="mt-0.5" />
             <Label
               htmlFor="terms"
               className="min-w-0 flex-1 text-sm leading-relaxed font-normal text-muted-foreground"
@@ -144,13 +154,10 @@ export default function SignUpPage() {
               I agree to the terms and privacy policy.
             </Label>
           </div>
-          <Button
-            type="submit"
-            size="lg"
-            className="w-full bg-[#E4572E] text-white hover:bg-[#C94A26] dark:bg-[#E4572E] dark:hover:bg-[#C94A26]"
-          >
-            Create account
-          </Button>
+          <SubmitButton
+            label="Create account"
+            pendingLabel="Creating account…"
+          />
         </form>
         <p className="text-center text-sm text-muted-foreground">
           Already have an account?{" "}

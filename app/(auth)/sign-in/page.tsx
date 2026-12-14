@@ -1,13 +1,15 @@
-"use client"
-
-import * as React from "react"
+import { headers } from "next/headers"
 import Link from "next/link"
-import { Mail } from "lucide-react"
+import { redirect } from "next/navigation"
+import { Mail, TriangleAlert } from "lucide-react"
 
+import { signInAction } from "../actions"
+import { AuthToast } from "@/components/auth/auth-toast"
 import { GoogleAuthButton } from "@/components/auth/google-auth-button"
 import { IconInput } from "@/components/auth/icon-input"
 import { PasswordInput } from "@/components/auth/password-input"
-import { Button } from "@/components/ui/button"
+import { SubmitButton } from "@/components/auth/submit-button"
+import { Alert, AlertDescription } from "@/components/ui/alert"
 import {
   Card,
   CardContent,
@@ -18,11 +20,26 @@ import {
 import { Checkbox } from "@/components/ui/checkbox"
 import { Label } from "@/components/ui/label"
 import { Separator } from "@/components/ui/separator"
+import { auth } from "@/lib/auth"
+import { getSafeCallbackUrl } from "@/lib/safe-callback"
 
-export default function SignInPage() {
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    // TODO(step-2): authClient.signIn.email({ email, password, rememberMe })
+export default async function SignInPage({
+  searchParams,
+}: {
+  searchParams: Promise<{
+    error?: string | string[]
+    callbackURL?: string | string[]
+  }>
+}) {
+  const params = await searchParams
+  const error = typeof params.error === "string" ? params.error : undefined
+  const callbackURL = getSafeCallbackUrl(params.callbackURL)
+
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  })
+  if (session) {
+    redirect(callbackURL)
   }
 
   return (
@@ -42,7 +59,21 @@ export default function SignInPage() {
           </span>
           <Separator className="min-w-0 flex-1" />
         </div>
-        <form onSubmit={handleSubmit} className="space-y-4">
+        {error && (
+          <>
+            <Alert variant="destructive">
+              <TriangleAlert aria-hidden />
+              <AlertDescription>{error}</AlertDescription>
+            </Alert>
+            <AuthToast
+              type="error"
+              title="Sign-in failed"
+              description={error}
+            />
+          </>
+        )}
+        <form action={signInAction} className="space-y-4">
+          <input type="hidden" name="callbackURL" value={callbackURL} />
           <div className="space-y-2">
             <Label htmlFor="email">Email</Label>
             <IconInput
@@ -66,7 +97,7 @@ export default function SignInPage() {
             />
           </div>
           <div className="flex items-center gap-2.5">
-            <Checkbox id="remember" />
+            <Checkbox id="remember" name="rememberMe" />
             <Label
               htmlFor="remember"
               className="min-w-0 flex-1 text-sm font-normal text-muted-foreground"
@@ -74,13 +105,7 @@ export default function SignInPage() {
               Remember me for 30 days
             </Label>
           </div>
-          <Button
-            type="submit"
-            size="lg"
-            className="w-full bg-[#E4572E] text-white hover:bg-[#C94A26] dark:bg-[#E4572E] dark:hover:bg-[#C94A26]"
-          >
-            Sign in
-          </Button>
+          <SubmitButton label="Sign in" pendingLabel="Signing in…" />
         </form>
         <p className="text-center text-sm text-muted-foreground">
           New to PizzaHub?{" "}

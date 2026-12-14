@@ -1,6 +1,7 @@
 import { betterAuth } from "better-auth"
 import { MongoClient } from "mongodb"
 import { mongodbAdapter } from "@better-auth/mongo-adapter"
+import { nextCookies } from "better-auth/next-js"
 const client = new MongoClient(process.env.MONGODB_CLIENT_URI as string)
 export const db = client.db("pizzaHub")
 
@@ -30,8 +31,13 @@ export const auth = betterAuth({
           return {
             data: {
               ...user,
-              // Customers are granted immediately; admin stays request-only.
-              role: requestedRole === "customer" ? "customer" : "admin",
+              // Grant the requested role directly (customer / vendor / admin).
+              role:
+                requestedRole === "vendor"
+                  ? "vendor"
+                  : requestedRole === "admin"
+                    ? "admin"
+                    : "customer",
             },
           }
         },
@@ -40,7 +46,7 @@ export const auth = betterAuth({
   },
   emailAndPassword: {
     enabled: true,
-    autoSignIn: false,
+    autoSignIn: true,
   },
 
   socialProviders: {
@@ -52,4 +58,5 @@ export const auth = betterAuth({
   database: mongodbAdapter(db, {
     client,
   }),
+  plugins: [nextCookies()],
 })
