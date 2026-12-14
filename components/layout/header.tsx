@@ -2,6 +2,8 @@ import { headers } from "next/headers"
 import Link from "next/link"
 
 import { auth } from "@/lib/auth"
+import { getDashboardHref } from "@/lib/dashboard-roles"
+import { NAV_LINKS, type NavLink } from "@/lib/nav-links"
 import { cn } from "@/lib/utils"
 import { buttonVariants } from "@/components/ui/button"
 import { Logo } from "./logo"
@@ -24,6 +26,14 @@ export async function Header() {
       }
     : null
 
+  const links: NavLink[] = user
+    ? [
+        NAV_LINKS[0],
+        { label: "Dashboard", href: getDashboardHref(user.role) },
+        ...NAV_LINKS.slice(1),
+      ]
+    : NAV_LINKS
+
   return (
     <header className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur">
       <div className="mx-auto grid h-16 w-full max-w-7xl grid-cols-[auto_1fr_auto] items-center gap-3 px-4 sm:px-6">
@@ -32,7 +42,7 @@ export async function Header() {
           aria-label="Primary"
           className="hidden justify-self-center md:block"
         >
-          <NavLinks />
+          <NavLinks links={links} />
         </nav>
         <div className="flex items-center gap-1.5 justify-self-end sm:gap-2">
           {user ? (
@@ -59,7 +69,7 @@ export async function Header() {
               </Link>
             </>
           )}
-          <MobileNav user={user} />
+          <MobileNav user={user} links={links} />
         </div>
       </div>
     </header>

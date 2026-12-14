@@ -7,7 +7,19 @@ import { toast } from "sonner"
 import { authClient } from "@/lib/auth-client"
 import { Button } from "@/components/ui/button"
 
-export function SignOutButton({ onDone }: { onDone?: () => void }) {
+type SignOutButtonProps = {
+  onDone?: () => void
+  variant?: "outline" | "ghost"
+  iconOnly?: boolean
+  className?: string
+}
+
+export function SignOutButton({
+  onDone,
+  variant = "outline",
+  iconOnly = false,
+  className,
+}: SignOutButtonProps) {
   const router = useRouter()
 
   async function handleSignOut() {
@@ -33,12 +45,15 @@ export function SignOutButton({ onDone }: { onDone?: () => void }) {
   return (
     <Button
       type="button"
-      variant="outline"
-      className="w-full"
+      variant={variant}
+      size={iconOnly ? "icon" : "default"}
+      aria-label={iconOnly ? "Log out" : undefined}
+      title={iconOnly ? "Log out" : undefined}
+      className={className ?? (iconOnly ? "shrink-0" : "w-full")}
       onClick={() => void handleSignOut()}
     >
       <LogOut aria-hidden />
-      Log out
+      {iconOnly ? <span className="sr-only">Log out</span> : "Log out"}
     </Button>
   )
 }

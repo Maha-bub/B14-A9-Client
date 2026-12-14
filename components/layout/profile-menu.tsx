@@ -1,10 +1,12 @@
 "use client"
 
+import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { ChevronDown, LogOut } from "lucide-react"
+import { ChevronDown, LayoutDashboard, LogOut } from "lucide-react"
 import { toast } from "sonner"
 
 import { authClient } from "@/lib/auth-client"
+import { getDashboardHref } from "@/lib/dashboard-roles"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
@@ -84,6 +86,13 @@ export function ProfileMenu({ user }: { user: SessionUser }) {
           </DropdownMenuLabel>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
+        <DropdownMenuItem
+          render={<Link href={getDashboardHref(user.role)} />}
+          className="cursor-pointer"
+        >
+          <LayoutDashboard aria-hidden />
+          Dashboard
+        </DropdownMenuItem>
         <DropdownMenuItem
           onClick={() => void handleSignOut()}
           className="cursor-pointer"

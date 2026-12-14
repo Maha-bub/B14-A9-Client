@@ -62,12 +62,12 @@ export async function signUpAction(formData: FormData) {
     )
   }
 
-  redirect("/?toast=registered")
+  redirect("/dashboard?toast=registered")
 }
 
 function withToastParam(callback: string, key: string) {
   const url = new URL(callback, "http://localhost:3000")
-  if (url.pathname !== "/") {
+  if (url.pathname !== "/" && url.pathname !== "/dashboard") {
     return callback
   }
   url.searchParams.set("toast", key)
@@ -76,7 +76,8 @@ function withToastParam(callback: string, key: string) {
 
 export async function googleSignInAction(formData: FormData) {
   const data = toRecord(formData)
-  const callbackURL = getSafeCallbackUrl(data.callbackURL)
+  const safeCallback = getSafeCallbackUrl(data.callbackURL)
+  const callbackURL = safeCallback === "/" ? "/dashboard" : safeCallback
   const returnPath = data.returnPath === "/sign-up" ? "/sign-up" : "/sign-in"
 
   let googleUrl: string | undefined
@@ -134,7 +135,8 @@ export async function signInAction(formData: FormData) {
     )
   }
 
-  const url = new URL(callbackUrl, "http://localhost:3000")
+  const target = callbackUrl === "/" ? "/dashboard" : callbackUrl
+  const url = new URL(target, "http://localhost:3000")
   url.searchParams.set("toast", "signed-in")
   redirect(`${url.pathname}${url.search}`)
 }

@@ -13,13 +13,20 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet"
+import type { NavLink } from "@/lib/nav-links"
 import { Logo } from "./logo"
 import { NavLinks } from "./nav-links"
 import { getRoleMeta, type SessionUser } from "./session-user"
 import { SignOutButton } from "./sign-out-button"
 import { UserAvatar } from "./user-avatar"
 
-export function MobileNav({ user }: { user: SessionUser | null }) {
+export function MobileNav({
+  user,
+  links,
+}: {
+  user: SessionUser | null
+  links?: NavLink[]
+}) {
   const [open, setOpen] = React.useState(false)
   const close = () => setOpen(false)
 
@@ -45,7 +52,7 @@ export function MobileNav({ user }: { user: SessionUser | null }) {
           </div>
         </SheetHeader>
         <nav aria-label="Mobile" className="p-3">
-          <NavLinks variant="mobile" onNavigate={close} />
+          <NavLinks links={links} variant="mobile" onNavigate={close} />
         </nav>
         <SheetFooter className="border-t">
           {user ? (

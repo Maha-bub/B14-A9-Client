@@ -3,19 +3,11 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 
+import { NAV_LINKS, type NavLink } from "@/lib/nav-links"
 import { cn } from "@/lib/utils"
 
-export type NavLink = {
-  label: string
-  href: string
-}
-
-export const NAV_LINKS: NavLink[] = [
-  { label: "Home", href: "/" },
-  { label: "Menu", href: "/#menu" },
-  { label: "Deals", href: "/#deals" },
-  { label: "About", href: "/#about" },
-]
+export type { NavLink } from "@/lib/nav-links"
+export { NAV_LINKS } from "@/lib/nav-links"
 
 type NavLinksProps = {
   links?: NavLink[]
@@ -39,7 +31,12 @@ export function NavLinks({
       )}
     >
       {links.map((link) => {
-        const isActive = pathname === link.href
+        const [path] = link.href.split("#")
+        const isActive =
+          pathname === link.href ||
+          (!link.href.includes("#") &&
+            path !== "/" &&
+            pathname.startsWith(`${path}/`))
 
         return (
           <li key={link.href}>

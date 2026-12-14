@@ -12,6 +12,10 @@ const toastMessages = {
     title: "Account created",
     description: "Welcome to PizzaHub",
   },
+  "profile-updated": {
+    title: "Profile updated",
+    description: "Your profile information has been saved",
+  },
 } as const
 
 type ToastKey = keyof typeof toastMessages

@@ -48,7 +48,7 @@ export default async function SignUpPage({
         headers: await headers(),
     })
     if (session) {
-        redirect("/")
+        redirect("/dashboard")
     }
 
     return (

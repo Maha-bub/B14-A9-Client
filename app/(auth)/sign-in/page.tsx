@@ -39,7 +39,7 @@ export default async function SignInPage({
     headers: await headers(),
   })
   if (session) {
-    redirect(callbackURL)
+    redirect(params.callbackURL ? callbackURL : "/dashboard")
   }
 
   return (
