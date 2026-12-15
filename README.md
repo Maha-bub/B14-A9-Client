@@ -5,7 +5,7 @@ customers browse and order from local pizzerias, vendors publish and fulfil
 menu items, and admins moderate users, products and orders.
 
 This repository is the **frontend only** (Next.js). The business API lives in
-the sibling backend repo [`../B14-A9-Server`](Maha-bub/B14-A9-Server) — see its
+the sibling backend repo [`Maha-bub/B14-A9-Server`](Maha-bub/B14-A9-Server) — see its
 `README.md` / `PROJECT_CONTEXT.md` for endpoints, collections and backend
 setup. The two repos are independent: never merge them.
 
