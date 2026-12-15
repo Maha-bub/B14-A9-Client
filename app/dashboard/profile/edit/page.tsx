@@ -4,6 +4,7 @@ import { ArrowLeft, TriangleAlert } from "lucide-react"
 import { updateProfileAction } from "../actions"
 import { AuthToast } from "@/components/auth/auth-toast"
 import { SubmitButton } from "@/components/auth/submit-button"
+import { ProfileImageField } from "@/components/profile/profile-image-field"
 import { getRoleMeta } from "@/components/layout/session-user"
 import { cn } from "@/lib/utils"
 import { Alert, AlertDescription } from "@/components/ui/alert"
@@ -74,23 +75,7 @@ export default async function EditProfilePage({
           />
         </div>
 
-        <div className="space-y-2">
-          <Label htmlFor="image">Profile photo URL</Label>
-          <Input
-            id="image"
-            name="image"
-            type="text"
-            inputMode="url"
-            autoComplete="off"
-            placeholder="Enter image URL (optional)"
-            defaultValue={user.image ?? ""}
-            className="h-10"
-          />
-          <p className="text-xs text-muted-foreground">
-            Paste a direct link to an image, or leave empty to remove your
-            photo.
-          </p>
-        </div>
+        <ProfileImageField defaultValue={user.image ?? ""} />
 
         <div className="space-y-2">
           <Label htmlFor="email">Email address</Label>

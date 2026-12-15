@@ -94,6 +94,19 @@ export type PlatformStats = {
   }
 }
 
+export type CurrentUser = {
+  id: string
+  name: string
+  email: string
+  image: string | null
+  emailVerified: boolean
+  role: string
+  isPremium: boolean
+  premiumSince: string | null
+  createdAt: string
+  updatedAt: string
+}
+
 export type ApiMeta = {
   page: number
   limit: number

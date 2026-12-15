@@ -1,5 +1,6 @@
 import {
   ClipboardList,
+  Crown,
   LayoutDashboard,
   MapPin,
   Package,
@@ -46,6 +47,7 @@ export function getRoleMenu(
         { label: "Orders", href: `${base}/orders`, icon: Package },
         { label: "Products", href: `${base}/products`, icon: Pizza },
         { label: "Analytics", href: `${base}/analytics`, icon: TrendingUp },
+        { label: "Premium", href: `${base}/premium`, icon: Crown },
         { label: "Settings", href: `${base}/settings`, icon: Settings },
       ]
     case "admin":

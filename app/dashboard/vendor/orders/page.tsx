@@ -1,15 +1,146 @@
-import { DashboardPlaceholder } from "@/components/dashboard/dashboard-placeholder"
-import { requireDashboardRole } from "@/lib/dashboard-guard"
+import Link from "next/link"
+import { ArrowLeft, ArrowRight } from "lucide-react"
 
-export default async function VendorOrdersPage() {
-  const user = await requireDashboardRole("vendor")
+import { OrderCard } from "@/components/orders/order-card"
+import { cn } from "@/lib/utils"
+import { buttonVariants } from "@/components/ui/button"
+import { requireDashboardRole } from "@/lib/dashboard-guard"
+import type { Order } from "@/lib/api"
+import { serverGet } from "@/lib/api-server"
+
+const STATUS_FILTERS = [
+  { value: "", label: "All orders" },
+  { value: "pending", label: "Pending" },
+  { value: "accepted", label: "Accepted" },
+  { value: "completed", label: "Completed" },
+  { value: "cancelled", label: "Cancelled" },
+] as const
+
+export default async function VendorOrdersPage({
+  searchParams,
+}: {
+  searchParams: Promise<{
+    status?: string | string[]
+    page?: string | string[]
+  }>
+}) {
+  await requireDashboardRole("vendor")
+  const params = await searchParams
+  const status = typeof params.status === "string" ? params.status : ""
+  const page = Math.max(
+    1,
+    Number(typeof params.page === "string" ? params.page : "") || 1
+  )
+
+  const query = new URLSearchParams({ page: String(page), limit: "10" })
+  if (status) query.set("status", status)
+
+  const result = await serverGet<Order[]>(`/api/orders/vendor?${query}`)
+  const orders = result?.success ? (result.data ?? []) : []
+  const meta = result?.meta
+
+  function filterHref(value: string): string {
+    return value
+      ? `/dashboard/vendor/orders?status=${value}`
+      : "/dashboard/vendor/orders"
+  }
+
+  function pageHref(target: number): string {
+    const next = new URLSearchParams(query)
+    next.set("page", String(target))
+    return `/dashboard/vendor/orders?${next}`
+  }
 
   return (
-    <DashboardPlaceholder
-      title="Orders"
-      description="Incoming orders to confirm, prepare and hand off for delivery."
-      user={user}
-      backHref="/dashboard/vendor"
-    />
+    <div className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6 lg:py-14">
+      <h1 className="text-3xl font-semibold tracking-tight">Incoming orders</h1>
+      <p className="mt-2 max-w-xl text-base leading-relaxed text-muted-foreground">
+        Orders containing your pizzas. Accept new orders to start preparing,
+        then mark them completed when they are on their way.
+      </p>
+
+      <div
+        className="mt-6 flex flex-wrap gap-2"
+        role="group"
+        aria-label="Filter orders by status"
+      >
+        {STATUS_FILTERS.map((filter) => {
+          const active = status === filter.value
+          return (
+            <Link
+              key={filter.value}
+              href={filterHref(filter.value)}
+              aria-current={active ? "true" : undefined}
+              className={cn(
+                buttonVariants({
+                  size: "sm",
+                  variant: active ? "default" : "outline",
+                }),
+                "rounded-full",
+                active &&
+                  "bg-[#E4572E] text-white hover:bg-[#C94A26] dark:bg-[#E4572E] dark:hover:bg-[#C94A26]"
+              )}
+            >
+              {filter.label}
+            </Link>
+          )
+        })}
+      </div>
+
+      {orders.length > 0 ? (
+        <>
+          <div className="mt-6 grid gap-4">
+            {orders.map((order) => (
+              <OrderCard
+                key={order._id}
+                order={order}
+                href={`/dashboard/vendor/orders/${order._id}`}
+                showCustomer
+              />
+            ))}
+          </div>
+          {meta && meta.totalPages > 1 && (
+            <nav
+              aria-label="Order pages"
+              className="mt-8 flex items-center justify-between gap-3"
+            >
+              {page > 1 ? (
+                <Link
+                  href={pageHref(page - 1)}
+                  className={cn(buttonVariants({ variant: "outline" }))}
+                >
+                  <ArrowLeft aria-hidden />
+                  Previous
+                </Link>
+              ) : (
+                <span />
+              )}
+              <span className="text-sm text-muted-foreground">
+                Page {meta.page} of {meta.totalPages}
+              </span>
+              {page < meta.totalPages ? (
+                <Link
+                  href={pageHref(page + 1)}
+                  className={cn(buttonVariants({ variant: "outline" }))}
+                >
+                  Next
+                  <ArrowRight aria-hidden />
+                </Link>
+              ) : (
+                <span />
+              )}
+            </nav>
+          )}
+        </>
+      ) : (
+        <div className="mt-6 rounded-2xl bg-muted/50 px-5 py-12 text-center">
+          <h2 className="font-semibold">No orders here yet</h2>
+          <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
+            Customer orders for your pizzas will appear here as soon as they are
+            placed.
+          </p>
+        </div>
+      )}
+    </div>
   )
 }
