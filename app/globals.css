@@ -127,3 +127,23 @@
     @apply font-sans;
     }
 }
+
+@keyframes hero-zoom {
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(1.12);
+    }
+}
+
+.hero-zoom {
+    animation: hero-zoom 20s ease-in-out infinite alternate;
+    will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-zoom {
+        animation: none;
+    }
+}
