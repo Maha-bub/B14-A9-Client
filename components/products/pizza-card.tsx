@@ -48,7 +48,7 @@ function isRealProductId(id: string): boolean {
 
 export function PizzaCard({ pizza }: { pizza: PizzaCardData }) {
   const real = isRealProductId(pizza.id)
-  const detailHref = real ? `/pizzas/${pizza.id}` : undefined
+  const detailHref = real ? `/menu/${pizza.id}` : undefined
   const unavailable = pizza.isAvailable === false
 
   const imageBlock = (

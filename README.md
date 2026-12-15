@@ -14,21 +14,25 @@ setup. The two repos are independent: never merge them.
 ## ✨ Features
 
 ### Public storefront
+
 - Polished homepage: hero, featured pizzas (loaded from the real catalog),
   "How PizzaHub works", footer
 - `/menu` — browse **approved** pizzas with search by name, category filter,
   price-range filter, sorting (price ↑/↓, newest, top rated) and pagination
-- `/pizzas/[id]` — pizza details: price, category, vendor, availability,
-  add-to-cart
+- `/menu/[id]` — pizza details: price, category, vendor, availability,
+  add-to-cart (**private**: anonymous visitors are redirected to sign-in
+  and return here after login; legacy `/pizzas/[id]` redirects to it)
 - Header cart with item-count badge (guest cart supported)
 
 ### Cart & checkout
+
 - LocalStorage cart: add/remove, quantity +/−, per-vendor grouping preview
 - Checkout with delivery name/phone/address; the **backend re-prices every
   item server-side** (client-sent prices are never trusted) and creates one
   order per vendor; cash on delivery
 
 ### Authentication & roles
+
 - Email/password + **Google sign-in** (Better Auth)
 - Public sign-up offers **customer** and **vendor** only — admin accounts are
   created server-side (see setup guide), never via the form
@@ -36,21 +40,27 @@ setup. The two repos are independent: never merge them.
 - Shared profile page with photo upload (ImgBB via backend) or image URL
 
 ### Customer dashboard
+
 - Overview: total / pending / completed order counts + recent orders
 - Order history with status filters, order details, cancel pending orders
 - Saved delivery addresses (add/delete)
 
 ### Vendor dashboard
+
 - Overview: product counts by approval status, incoming orders, revenue
 - **Product management:** create/edit/delete pizzas (photo upload or URL,
-  price, categories, veg, availability); new pizzas start as *pending* and
+  price, categories, veg, availability); new pizzas start as _pending_ and
   need admin approval; rejection reasons are shown; editing an approved
   pizza sends it back for review
 - **Order fulfilment:** accept / reject / complete incoming orders
 - Analytics derived from real orders (revenue, completion rate, best sellers)
-- **Premium:** one-time Stripe Checkout payment with server-side verification
+- **Premium:** one-time Stripe Checkout payment with server-side
+  verification, returning to dedicated private **payment success**
+  (`/dashboard/vendor/premium/success`, verifies the session) and
+  **payment cancel** (`/dashboard/vendor/premium/cancel`) pages
 
 ### Admin dashboard
+
 - Platform overview: users, products, orders, completed revenue
 - **Users:** search, filter by role, change roles (own role protected,
   last-admin demotion blocked)
@@ -61,18 +71,19 @@ setup. The two repos are independent: never merge them.
 
 ## 🛠 Tech Stack
 
-| Layer | Technology |
-|---|---|
-| Framework | Next.js 16.4.6 (App Router, Turbopack) |
-| UI | React 19.3.1, TypeScript 5 |
-| Styling | Tailwind CSS v4 (CSS-first), shadcn/ui `base-nova` on Base UI primitives |
-| Auth | Better Auth 1.7.30 (email/password + Google, MongoDB adapter) |
-| Database | MongoDB Atlas — database `pizzaHub` (shared with backend, Better Auth collections only from here) |
-| Icons | lucide-react |
-| Feedback | Sonner toasts |
-| Backend API | Express backend in `../B14-A9-Server` (`NEXT_PUBLIC_API_BASE_URL`) |
+| Layer       | Technology                                                                                        |
+| ----------- | ------------------------------------------------------------------------------------------------- |
+| Framework   | Next.js 16.4.6 (App Router, Turbopack)                                                            |
+| UI          | React 19.3.1, TypeScript 5                                                                        |
+| Styling     | Tailwind CSS v4 (CSS-first), shadcn/ui `base-nova` on Base UI primitives                          |
+| Auth        | Better Auth 1.7.30 (email/password + Google, MongoDB adapter)                                     |
+| Database    | MongoDB Atlas — database `pizzaHub` (shared with backend, Better Auth collections only from here) |
+| Icons       | lucide-react                                                                                      |
+| Feedback    | Sonner toasts                                                                                     |
+| Backend API | Express backend in `../B14-A9-Server` (`NEXT_PUBLIC_API_BASE_URL`)                                |
 
 **Architecture rules of this codebase**
+
 - Server Components first: **zero `"use client"` under `app/`** — interactivity
   lives in small client leaves under `components/`.
 - No business APIs in Next.js: data comes from the Express backend
@@ -90,7 +101,8 @@ setup. The two repos are independent: never merge them.
 app/
   page.tsx                 Homepage (hero, featured, how-it-works, footer)
   menu/                    Public menu (search/filter/sort/pagination)
-  pizzas/[id]/             Pizza detail
+    [id]/                  Pizza detail (private — sign-in required)
+  pizzas/[id]/             Legacy redirect → /menu/[id]
   cart/                    Cart + checkout
   (auth)/                  sign-in, sign-up, Server Actions
   api/auth/[...all]/       Better Auth handler (only API route)
@@ -114,6 +126,7 @@ hooks/                     use-mobile
 ## 🚀 Setup Guide
 
 ### Prerequisites
+
 - **Node.js 20+** and npm
 - **MongoDB Atlas** cluster (database `pizzaHub`) — or reuse the existing one
 - The **backend running** (`../B14-A9-Server`, port 5000) — see its README
@@ -123,12 +136,14 @@ hooks/                     use-mobile
 > `npx.cmd` everywhere below.
 
 ### 1. Clone both repos side by side
+
 ```powershell
 git clone https://github.com/Maha-bub/B14-A9-Client.git
 git clone https://github.com/Maha-bub/B14-A9-Server.git
 ```
 
 ### 2. Start the backend first
+
 ```powershell
 cd B14-A9-Server
 npm.cmd install
@@ -137,23 +152,26 @@ node index.js                 # http://localhost:5000
 ```
 
 ### 3. Configure the frontend environment
+
 ```powershell
 cd ../B14-A9-Client
 Copy-Item .env.example .env   # then fill in real values
 npm.cmd install
 ```
 
-| Variable | Required | Description |
-|---|---|---|
-| `MONGODB_CLIENT_URI` | ✅ | Atlas connection string (Better Auth database `pizzaHub`) |
-| `BETTER_AUTH_SECRET` | ✅ | Must **match the backend's** `BETTER_AUTH_SECRET` (consumed by Better Auth internally — don't delete it as "unused") |
-| `BETTER_AUTH_BASE_URL` | ✅ | e.g. `http://localhost:3000` |
-| `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | for Google login | OAuth client; redirect URI `http://localhost:3000/api/auth/callback/google` |
-| `NEXT_PUBLIC_API_BASE_URL` | ✅ | Backend base URL, default `http://localhost:5000` |
-| `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`, `STRIPE_SECRET_KEY` | — | Currently unused by the frontend (Premium is backend-driven); present for future use |
+| Variable                                                  | Required         | Description                                                                                                          |
+| --------------------------------------------------------- | ---------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `MONGODB_CLIENT_URI`                                      | ✅               | Atlas connection string (Better Auth database `pizzaHub`)                                                            |
+| `BETTER_AUTH_SECRET`                                      | ✅               | Must **match the backend's** `BETTER_AUTH_SECRET` (consumed by Better Auth internally — don't delete it as "unused") |
+| `BETTER_AUTH_BASE_URL`                                    | ✅               | e.g. `http://localhost:3000`                                                                                         |
+| `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET`               | for Google login | OAuth client; redirect URI `http://localhost:3000/api/auth/callback/google`                                          |
+| `NEXT_PUBLIC_API_BASE_URL`                                | ✅               | Backend base URL, default `http://localhost:5000`                                                                    |
+| `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`, `STRIPE_SECRET_KEY` | —                | Currently unused by the frontend (Premium is backend-driven); present for future use                                 |
 
 ### 4. Create the first admin account
+
 Public registration cannot create admins. From the **server** repo:
+
 ```powershell
 cd ../B14-A9-Server
 $env:ADMIN_EMAIL = "you@example.com"
@@ -162,14 +180,16 @@ node scripts/create-admin.mjs
 ```
 
 ### 5. Run the frontend
+
 ```powershell
 cd ../B14-A9-Client
 npm.cmd run dev               # http://localhost:3000
 ```
 
 ### 6. First end-to-end walkthrough
+
 1. Sign up as a **vendor** → Dashboard → Products → **Add pizza** (upload a
-   photo or paste an image URL) → it appears as *Pending*.
+   photo or paste an image URL) → it appears as _Pending_.
 2. Sign in as **admin** → Products → approve it.
 3. It now shows on `/menu` and the homepage featured section.
 4. Sign up/in as a **customer** → add to cart → checkout (cash on delivery).
@@ -181,13 +201,13 @@ npm.cmd run dev               # http://localhost:3000
 
 ## 📜 Available Scripts
 
-| Command | Description |
-|---|---|
-| `npm.cmd run dev` | Dev server (Turbopack) on :3000 |
-| `npm.cmd run build` | Production build |
-| `npm.cmd run start` | Start production server |
-| `npm.cmd run lint` | ESLint (flat config) |
-| `npm.cmd run typecheck` | `tsc --noEmit` |
+| Command                            | Description                                                                                    |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `npm.cmd run dev`                  | Dev server (Turbopack) on :3000                                                                |
+| `npm.cmd run build`                | Production build                                                                               |
+| `npm.cmd run start`                | Start production server                                                                        |
+| `npm.cmd run lint`                 | ESLint (flat config)                                                                           |
+| `npm.cmd run typecheck`            | `tsc --noEmit`                                                                                 |
 | `npx.cmd prettier --write <files>` | Format **touched files only** (avoid the global `format` script — it rewrites unrelated files) |
 
 There is no automated test suite. Verify changes with
@@ -198,14 +218,14 @@ There is no automated test suite. Verify changes with
 
 ## 🔑 Roles & Access at a Glance
 
-| Capability | Customer | Vendor | Admin |
-|---|:---:|:---:|:---:|
-| Browse / order pizzas | ✅ | (view) | (view) |
-| Manage own products | — | ✅ | ✅ (all) |
-| Approve products | — | — | ✅ |
+| Capability               |      Customer      | Vendor |   Admin    |
+| ------------------------ | :----------------: | :----: | :--------: |
+| Browse / order pizzas    |         ✅         | (view) |   (view)   |
+| Manage own products      |         —          |   ✅   |  ✅ (all)  |
+| Approve products         |         —          |   —    |     ✅     |
 | Accept / complete orders | cancel own pending | ✅ own | cancel any |
-| Manage users / roles | — | — | ✅ |
-| Vendor Premium (Stripe) | — | ✅ | — |
+| Manage users / roles     |         —          |   —    |     ✅     |
+| Vendor Premium (Stripe)  |         —          |   ✅   |     —      |
 
 All authorization is enforced by the **backend** — hiding UI is never the
 only protection.

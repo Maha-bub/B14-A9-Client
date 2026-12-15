@@ -1,9 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { useRouter } from "next/navigation"
 import { CheckCircle2, Crown, Loader2 } from "lucide-react"
-import { toast } from "sonner"
 
 import { Button } from "@/components/ui/button"
 import { clientApi, formatDate } from "@/lib/api"
@@ -11,8 +9,6 @@ import { clientApi, formatDate } from "@/lib/api"
 type PremiumViewProps = {
   initialIsPremium: boolean
   premiumSince: string | null
-  sessionId?: string
-  checkoutCancelled: boolean
 }
 
 const perks = [
@@ -24,59 +20,10 @@ const perks = [
 export function PremiumView({
   initialIsPremium,
   premiumSince,
-  sessionId,
-  checkoutCancelled,
 }: PremiumViewProps) {
-  const router = useRouter()
   const [isPremium, setIsPremium] = React.useState(initialIsPremium)
   const [pending, setPending] = React.useState(false)
-  const [verifying, setVerifying] = React.useState(false)
-  const [message, setMessage] = React.useState<string | null>(
-    checkoutCancelled
-      ? "Checkout was cancelled. Premium has not been activated."
-      : null
-  )
-  const verifyStarted = React.useRef(false)
-
-  React.useEffect(() => {
-    if (!sessionId || verifyStarted.current) {
-      return
-    }
-    verifyStarted.current = true
-    setVerifying(true)
-
-    void (async () => {
-      try {
-        const { body } = await clientApi<{ isPremium: boolean }>(
-          "/api/payments/verify-session",
-          {
-            method: "POST",
-            body: JSON.stringify({ sessionId }),
-          }
-        )
-        if (body.success && body.data?.isPremium) {
-          setIsPremium(true)
-          setMessage(null)
-          toast.success("Vendor Premium activated", {
-            description: "Your store now has Premium status",
-          })
-          router.replace("/dashboard/vendor/premium?toast=premium-activated")
-          router.refresh()
-        } else {
-          setMessage(
-            body.message ||
-              "We could not verify that payment. If you were charged, contact PizzaHub support."
-          )
-        }
-      } catch {
-        setMessage(
-          "We could not verify that payment. If you were charged, contact PizzaHub support."
-        )
-      } finally {
-        setVerifying(false)
-      }
-    })()
-  }, [sessionId, router])
+  const [message, setMessage] = React.useState<string | null>(null)
 
   async function startCheckout() {
     setMessage(null)
@@ -120,16 +67,6 @@ export function PremiumView({
         on PizzaHub.
       </p>
 
-      {verifying && (
-        <p
-          role="status"
-          className="mt-6 flex items-center gap-2 rounded-2xl bg-card px-5 py-4 text-sm font-medium shadow-sm ring-1 ring-foreground/10"
-        >
-          <Loader2 className="animate-spin" aria-hidden />
-          Verifying your payment with Stripe…
-        </p>
-      )}
-
       {message && (
         <p
           role="alert"
@@ -172,7 +109,7 @@ export function PremiumView({
             <Button
               type="button"
               size="lg"
-              disabled={pending || verifying}
+              disabled={pending}
               onClick={() => void startCheckout()}
               className="mt-6 h-11 w-full bg-[#E4572E] px-6 text-white hover:bg-[#C94A26] disabled:opacity-60 sm:w-auto dark:bg-[#E4572E] dark:hover:bg-[#C94A26]"
             >
