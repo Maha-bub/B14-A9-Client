@@ -53,6 +53,7 @@ export function getRoleMenu(
     case "admin":
       return [
         { label: "Users", href: `${base}/users`, icon: Users },
+        { label: "Products", href: `${base}/products`, icon: Pizza },
         { label: "Orders", href: `${base}/orders`, icon: ClipboardList },
         { label: "Settings", href: `${base}/settings`, icon: Settings },
       ]
