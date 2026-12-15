@@ -1,5 +1,12 @@
 import Link from "next/link"
-import { ArrowLeft, ArrowRight, MapPin, Search } from "lucide-react"
+import {
+  ArrowLeft,
+  ArrowRight,
+  MapPin,
+  RotateCcw,
+  Search,
+  TriangleAlert,
+} from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { buttonVariants } from "@/components/ui/button"
@@ -60,6 +67,8 @@ export default async function MenuPage({
   const result = await serverGet<Product[]>(`/api/products?${query}`)
   const products = result?.success ? (result.data ?? []) : []
   const meta = result?.meta
+  // null = backend unreachable (fetch failed); distinct from "no matches".
+  const loadFailed = result === null
 
   function pageHref(targetPage: number): string {
     const next = new URLSearchParams(query)
@@ -258,6 +267,32 @@ export default async function MenuPage({
             </nav>
           )}
         </>
+      ) : loadFailed ? (
+        <div
+          className="mt-8 rounded-2xl bg-red-600/5 px-5 py-14 text-center ring-1 ring-red-600/20"
+          role="alert"
+        >
+          <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-red-600/10 text-red-600 dark:text-red-400">
+            <TriangleAlert className="size-6" aria-hidden />
+          </span>
+          <h2 className="mt-4 text-lg font-semibold">
+            Couldn&apos;t load the menu
+          </h2>
+          <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
+            The PizzaHub server appears to be unreachable right now. Please try
+            again in a moment.
+          </p>
+          <Link
+            href="/menu"
+            className={cn(
+              buttonVariants({ size: "lg" }),
+              "mt-6 bg-[#E4572E] text-white hover:bg-[#C94A26] dark:bg-[#E4572E] dark:hover:bg-[#C94A26]"
+            )}
+          >
+            <RotateCcw aria-hidden />
+            Try again
+          </Link>
+        </div>
       ) : (
         <div className="mt-8 rounded-2xl bg-muted/50 px-5 py-14 text-center">
           <h2 className="text-lg font-semibold">

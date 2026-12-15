@@ -27,7 +27,11 @@ export default async function PizzaDetailPage({
 
   const result = await serverGet<Product>(`/api/products/${id}`)
 
-  if (!result?.success || !result.data) {
+  if (!result) {
+    // Backend unreachable — handled by app/error.tsx (not a missing record).
+    throw new Error("PizzaHub server is unreachable")
+  }
+  if (!result.success || !result.data) {
     notFound()
   }
   const pizza = result.data

@@ -24,6 +24,9 @@ setup. The two repos are independent: never merge them.
   add-to-cart (**private**: anonymous visitors are redirected to sign-in
   and return here after login; legacy `/pizzas/[id]` redirects to it)
 - Header cart with item-count badge (guest cart supported)
+- Loading skeletons for homepage/menu/item/dashboard/cart fetches, a custom
+  404 page, an error boundary for failed requests, and explicit
+  "server unreachable" states — missing records show the 404 page
 
 ### Cart & checkout
 

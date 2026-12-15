@@ -16,7 +16,10 @@ export default async function EditProductPage({
   const { id } = await params
 
   const result = await serverGet<Product>(`/api/products/${id}`)
-  if (!result?.success || !result.data) {
+  if (!result) {
+    throw new Error("PizzaHub server is unreachable")
+  }
+  if (!result.success || !result.data) {
     notFound()
   }
 

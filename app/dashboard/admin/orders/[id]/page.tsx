@@ -17,7 +17,10 @@ export default async function AdminOrderDetailPage({
   const { id } = await params
 
   const result = await serverGet<Order>(`/api/orders/${id}`)
-  if (!result?.success || !result.data) {
+  if (!result) {
+    throw new Error("PizzaHub server is unreachable")
+  }
+  if (!result.success || !result.data) {
     notFound()
   }
   const order = result.data
