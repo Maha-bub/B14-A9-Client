@@ -16,6 +16,14 @@ const toastMessages = {
     title: "Profile updated",
     description: "Your profile information has been saved",
   },
+  "order-placed": {
+    title: "Order placed",
+    description: "The vendor has received your order",
+  },
+  "premium-activated": {
+    title: "Vendor Premium activated",
+    description: "Your store now has Premium status",
+  },
 } as const
 
 type ToastKey = keyof typeof toastMessages

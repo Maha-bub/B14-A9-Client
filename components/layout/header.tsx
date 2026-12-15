@@ -6,6 +6,7 @@ import { getDashboardHref } from "@/lib/dashboard-roles"
 import { NAV_LINKS, type NavLink } from "@/lib/nav-links"
 import { cn } from "@/lib/utils"
 import { buttonVariants } from "@/components/ui/button"
+import { CartLink } from "./cart-link"
 import { Logo } from "./logo"
 import { MobileNav } from "./mobile-nav"
 import { NavLinks } from "./nav-links"
@@ -45,6 +46,7 @@ export async function Header() {
           <NavLinks links={links} />
         </nav>
         <div className="flex items-center gap-1.5 justify-self-end sm:gap-2">
+          <CartLink />
           {user ? (
             <ProfileMenu user={user} />
           ) : (

@@ -1,6 +1,7 @@
 import { Geist, Geist_Mono } from "next/font/google"
 
 import "./globals.css"
+import { CartProvider } from "@/components/cart/cart-provider"
 import { Header } from "@/components/layout/header"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Toaster } from "@/components/ui/sonner"
@@ -33,9 +34,11 @@ export default function RootLayout({
       <body suppressHydrationWarning>
         <ThemeProvider>
           <TooltipProvider>
-            <Header />
-            {children}
-            <Toaster richColors position="top-center" />
+            <CartProvider>
+              <Header />
+              {children}
+              <Toaster richColors position="top-center" />
+            </CartProvider>
           </TooltipProvider>
         </ThemeProvider>
       </body>

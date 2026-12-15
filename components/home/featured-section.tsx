@@ -3,10 +3,37 @@ import { ArrowRight } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { buttonVariants } from "@/components/ui/button"
+import type { Product } from "@/lib/api"
+import { serverGet } from "@/lib/api-server"
+import type { FeaturedPizza } from "./featured-pizzas"
 import { FEATURED_PIZZAS } from "./featured-pizzas"
 import { FeaturedGrid } from "./featured-grid"
 
-export function FeaturedSection() {
+function toCard(product: Product): FeaturedPizza {
+  return {
+    id: product._id,
+    name: product.name,
+    description: product.description,
+    image: product.image,
+    price: product.price,
+    oldPrice: product.oldPrice ?? undefined,
+    rating: product.rating,
+    reviews: product.reviews,
+    deliveryTime: product.deliveryTime,
+    isVeg: product.isVeg,
+    badge: product.badge ?? undefined,
+    categories: product.categories,
+    vendorName: product.vendorName,
+    isAvailable: product.isAvailable,
+  }
+}
+
+export async function FeaturedSection() {
+  const result = await serverGet<Product[]>("/api/products?limit=6&sort=rating")
+  const apiPizzas = result?.success ? (result.data ?? []) : []
+  const pizzas: FeaturedPizza[] =
+    apiPizzas.length > 0 ? apiPizzas.map(toCard) : FEATURED_PIZZAS
+
   return (
     <section
       id="featured"
@@ -31,7 +58,7 @@ export function FeaturedSection() {
             </p>
           </div>
           <Link
-            href="/#menu"
+            href="/menu"
             className={cn(
               buttonVariants({ variant: "outline" }),
               "hidden sm:inline-flex"
@@ -43,7 +70,7 @@ export function FeaturedSection() {
         </div>
 
         <div className="mt-8">
-          <FeaturedGrid pizzas={FEATURED_PIZZAS} />
+          <FeaturedGrid pizzas={pizzas} />
         </div>
       </div>
     </section>

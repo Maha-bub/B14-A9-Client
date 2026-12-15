@@ -11,6 +11,8 @@ export type FeaturedPizza = {
   isVeg: boolean
   badge?: string
   categories: string[]
+  vendorName?: string
+  isAvailable?: boolean
 }
 
 export const FEATURED_CATEGORIES = [

@@ -4,7 +4,6 @@ import { redirect } from "next/navigation"
 import {
     ChefHat,
     Mail,
-    ShieldCheck,
     TriangleAlert,
     User,
     UtensilsCrossed,
@@ -123,15 +122,10 @@ export default async function SignUpPage({
                                     <ChefHat aria-hidden />
                                     Vendor
                                 </SelectItem>
-                                <SelectItem value="admin">
-                                    <ShieldCheck aria-hidden />
-                                    Admin
-                                </SelectItem>
                             </SelectContent>
                         </Select>
                         <p className="text-xs leading-relaxed text-muted-foreground">
-                            Customers order from local pizzerias, vendors sell their slices,
-                            admins manage PizzaHub.
+                            Customers order from local pizzerias, vendors sell their slices.
                         </p>
                     </div>
                     <div className="space-y-2">

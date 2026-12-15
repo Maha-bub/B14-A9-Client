@@ -27,17 +27,17 @@ export const auth = betterAuth({
     user: {
       create: {
         before: async (user) => {
-          // Social sign-ups supply no requestedRole; default to customer.
+          // Public registration may only create customers or vendors.
+          // Admin is never granted here — admins are promoted server-side
+          // (direct MongoDB update). Social sign-ups supply no
+          // requestedRole and default to customer.
           const requestedRole =
-            user.requestedRole === "vendor" || user.requestedRole === "admin"
-              ? user.requestedRole
-              : "customer"
+            user.requestedRole === "vendor" ? "vendor" : "customer"
 
           return {
             data: {
               ...user,
               requestedRole,
-              // Grant the requested role directly (customer / vendor / admin).
               role: requestedRole,
             },
           }

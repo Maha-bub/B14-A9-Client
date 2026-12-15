@@ -6,7 +6,8 @@ import { redirect } from "next/navigation"
 import { auth } from "@/lib/auth"
 import { getSafeCallbackUrl } from "@/lib/safe-callback"
 
-const roles = ["customer", "vendor", "admin"] as const
+// Public sign-up never creates admins; anything else falls back to customer.
+const roles = ["customer", "vendor"] as const
 type Role = (typeof roles)[number]
 
 function toRecord(formData: FormData) {

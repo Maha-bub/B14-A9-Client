@@ -44,7 +44,7 @@ export function HeroSection() {
               <ArrowRight aria-hidden />
             </Link>
             <Link
-              href="/#menu"
+              href="/menu"
               className={cn(
                 buttonVariants({ variant: "outline", size: "lg" }),
                 "h-11 border-white/30 bg-white/5 px-6 text-white backdrop-blur hover:bg-white/10 hover:text-white dark:border-white/30 dark:bg-white/5 dark:hover:bg-white/10 dark:hover:text-white"
