@@ -5,6 +5,7 @@ import { LogOut } from "lucide-react"
 import { toast } from "sonner"
 
 import { authClient } from "@/lib/auth-client"
+import { clearAccessToken } from "@/lib/api"
 import { Button } from "@/components/ui/button"
 
 type SignOutButtonProps = {
@@ -31,6 +32,7 @@ export function SignOutButton({
         })
         return
       }
+      await clearAccessToken()
       toast.success("Signed out", {
         description: "You have been signed out",
       })

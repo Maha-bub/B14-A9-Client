@@ -6,6 +6,7 @@ import { ChevronDown, LayoutDashboard, LogOut } from "lucide-react"
 import { toast } from "sonner"
 
 import { authClient } from "@/lib/auth-client"
+import { clearAccessToken } from "@/lib/api"
 import { getDashboardHref } from "@/lib/dashboard-roles"
 import { Button } from "@/components/ui/button"
 import {
@@ -34,6 +35,7 @@ export function ProfileMenu({ user }: { user: SessionUser }) {
         })
         return
       }
+      await clearAccessToken()
       toast.success("Signed out", {
         description: "You have been signed out",
       })

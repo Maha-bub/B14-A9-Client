@@ -145,6 +145,18 @@ export async function clientApi<T>(
   return { status: response.status, body }
 }
 
+/** Clears the backend JWT httpOnly cookie (best-effort, never throws). */
+export async function clearAccessToken(): Promise<void> {
+  try {
+    await fetch(`${API_BASE_URL}/api/auth/logout`, {
+      method: "POST",
+      credentials: "include",
+    })
+  } catch {
+    // Stateless tokens expire on their own; nothing else to do.
+  }
+}
+
 export function formatMoney(value: number): string {
   return `$${value.toFixed(2)}`
 }

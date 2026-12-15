@@ -34,7 +34,10 @@ setup. The two repos are independent: never merge them.
 
 ### Authentication & roles
 
-- Email/password + **Google sign-in** (Better Auth). Password policy on
+- Email/password + **Google sign-in** (Better Auth). Backend calls can also
+  carry a short-lived **JWT** (httpOnly cookie issued after login via
+  `POST /api/auth/token`, cleared on sign-out; the backend re-reads the
+  user's role from MongoDB on every request). Password policy on
   sign-up: minimum 6 characters with one uppercase and one lowercase letter
   (enforced in the form, the sign-up Server Action, and Better Auth length)
 - Public sign-up offers **customer** and **vendor** only — admin accounts are
