@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
@@ -68,18 +69,20 @@ export function ProfileMenu({ user }: { user: SessionUser }) {
         />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-64 p-1.5">
-        <DropdownMenuLabel className="px-2 py-2 text-foreground">
-          <span className="block truncate text-sm font-medium">
-            {user.name}
-          </span>
-          <span className="block truncate text-xs font-normal text-muted-foreground">
-            {user.email}
-          </span>
-          <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-[#E4572E]/10 px-2 py-0.5 text-xs font-medium text-[#E4572E]">
-            <RoleIcon className="size-3" aria-hidden />
-            {role.label}
-          </span>
-        </DropdownMenuLabel>
+        <DropdownMenuGroup>
+          <DropdownMenuLabel className="px-2 py-2 text-foreground">
+            <span className="block truncate text-sm font-medium">
+              {user.name}
+            </span>
+            <span className="block truncate text-xs font-normal text-muted-foreground">
+              {user.email}
+            </span>
+            <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-[#E4572E]/10 px-2 py-0.5 text-xs font-medium text-[#E4572E]">
+              <RoleIcon className="size-3" aria-hidden />
+              {role.label}
+            </span>
+          </DropdownMenuLabel>
+        </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuItem
           onClick={() => void handleSignOut()}
