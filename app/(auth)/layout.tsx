@@ -48,7 +48,7 @@ export default function AuthLayout({
   children: React.ReactNode
 }>) {
   return (
-    <div className="grid min-h-svh lg:grid-cols-[1.05fr_1fr]">
+    <div className="grid min-h-[calc(100svh-4rem)] lg:grid-cols-[1.05fr_1fr]">
       <aside className="relative hidden min-w-0 overflow-hidden bg-[#211510] text-[#FFF7ED] lg:flex">
         <div
           aria-hidden
