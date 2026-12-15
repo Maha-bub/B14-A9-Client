@@ -48,6 +48,11 @@ export const auth = betterAuth({
   emailAndPassword: {
     enabled: true,
     autoSignIn: true,
+    // Password policy (enforced server-side on sign-up): minimum 6
+    // characters. Uppercase+lowercase complexity is enforced in the
+    // sign-up Server Action and the form (see app/(auth)/actions.ts).
+    minPasswordLength: 6,
+    maxPasswordLength: 128,
   },
 
   socialProviders: {

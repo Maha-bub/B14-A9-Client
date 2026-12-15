@@ -45,12 +45,28 @@ export async function signUpAction(formData: FormData) {
     ? (data.requestedRole as Role)
     : "customer"
 
+  // Password policy: at least 6 characters, with at least one uppercase
+  // and one lowercase letter. (Length is also enforced by Better Auth
+  // via minPasswordLength; complexity is enforced here for all UI flows.)
+  const password = data.password ?? ""
+  if (
+    password.length < 6 ||
+    !/[a-z]/.test(password) ||
+    !/[A-Z]/.test(password)
+  ) {
+    redirect(
+      `/sign-up?error=${encodeURIComponent(
+        "Password must be at least 6 characters and include at least one uppercase and one lowercase letter."
+      )}`
+    )
+  }
+
   try {
     await auth.api.signUpEmail({
       body: {
         name: data.name ?? "",
         email: data.email ?? "",
-        password: data.password ?? "",
+        password,
         requestedRole,
       },
       headers: await headers(),

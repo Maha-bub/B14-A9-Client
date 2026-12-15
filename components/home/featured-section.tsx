@@ -8,6 +8,7 @@ import { serverGet } from "@/lib/api-server"
 import type { FeaturedPizza } from "./featured-pizzas"
 import { FEATURED_PIZZAS } from "./featured-pizzas"
 import { FeaturedGrid } from "./featured-grid"
+import { FadeIn } from "./motion-helpers"
 
 function toCard(product: Product): FeaturedPizza {
   return {
@@ -25,6 +26,7 @@ function toCard(product: Product): FeaturedPizza {
     categories: product.categories,
     vendorName: product.vendorName,
     isAvailable: product.isAvailable,
+    location: product.location ?? undefined,
   }
 }
 
@@ -42,7 +44,7 @@ export async function FeaturedSection() {
     >
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <div className="max-w-xl">
+          <FadeIn className="max-w-xl">
             <p className="text-sm font-medium text-[#E4572E]">
               Customer favourites
             </p>
@@ -56,7 +58,7 @@ export async function FeaturedSection() {
               The slices PizzaHub customers order again and again — fired to
               order and at your door in about half an hour.
             </p>
-          </div>
+          </FadeIn>
           <Link
             href="/menu"
             className={cn(

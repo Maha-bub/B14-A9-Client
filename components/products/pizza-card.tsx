@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { Plus, Star, Timer } from "lucide-react"
+import { MapPin, Plus, Star, Timer } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { buttonVariants } from "@/components/ui/button"
@@ -20,6 +20,7 @@ export type PizzaCardData = {
   categories: string[]
   vendorName?: string
   isAvailable?: boolean
+  location?: string | null
 }
 
 function VegMark({ isVeg }: { isVeg: boolean }) {
@@ -106,9 +107,15 @@ export function PizzaCard({ pizza }: { pizza: PizzaCardData }) {
             {pizza.rating.toFixed(1)}
           </span>
         </div>
-        {pizza.vendorName && (
-          <p className="mt-1 text-xs font-medium text-[#E4572E]">
-            {pizza.vendorName}
+        {(pizza.vendorName || pizza.location) && (
+          <p className="mt-1 flex flex-wrap items-center gap-x-2 text-xs font-medium text-[#E4572E]">
+            {pizza.vendorName && <span>{pizza.vendorName}</span>}
+            {pizza.location && (
+              <span className="inline-flex items-center gap-1 text-muted-foreground">
+                <MapPin className="size-3.5" aria-hidden />
+                {pizza.location}
+              </span>
+            )}
           </p>
         )}
         <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted-foreground">

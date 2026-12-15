@@ -1,7 +1,7 @@
 import { headers } from "next/headers"
 import Link from "next/link"
 import { notFound, redirect } from "next/navigation"
-import { ArrowLeft, Bike, Star, Store } from "lucide-react"
+import { ArrowLeft, Bike, MapPin, Star, Store } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { buttonVariants } from "@/components/ui/button"
@@ -97,10 +97,20 @@ export default async function PizzaDetailPage({
             {pizza.name}
           </h1>
 
-          {pizza.vendorName && (
-            <p className="mt-3 flex items-center gap-1.5 text-sm font-medium text-[#E4572E]">
-              <Store className="size-4" aria-hidden />
-              {pizza.vendorName}
+          {(pizza.vendorName || pizza.location) && (
+            <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-medium text-[#E4572E]">
+              {pizza.vendorName && (
+                <span className="inline-flex items-center gap-1.5">
+                  <Store className="size-4" aria-hidden />
+                  {pizza.vendorName}
+                </span>
+              )}
+              {pizza.location && (
+                <span className="inline-flex items-center gap-1.5">
+                  <MapPin className="size-4" aria-hidden />
+                  {pizza.location}
+                </span>
+              )}
             </p>
           )}
 

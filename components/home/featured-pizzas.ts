@@ -13,6 +13,7 @@ export type FeaturedPizza = {
   categories: string[]
   vendorName?: string
   isAvailable?: boolean
+  location?: string
 }
 
 export const FEATURED_CATEGORIES = [

@@ -17,8 +17,9 @@ setup. The two repos are independent: never merge them.
 
 - Polished homepage: hero, featured pizzas (loaded from the real catalog),
   "How PizzaHub works", footer
-- `/menu` — browse **approved** pizzas with search by name, category filter,
-  price-range filter, sorting (price ↑/↓, newest, top rated) and pagination
+- `/menu` — browse **approved** pizzas with search by name, category and
+  **location** filters, price-range filter, sorting (price ↑/↓, newest,
+  top rated) and pagination
 - `/menu/[id]` — pizza details: price, category, vendor, availability,
   add-to-cart (**private**: anonymous visitors are redirected to sign-in
   and return here after login; legacy `/pizzas/[id]` redirects to it)
@@ -33,7 +34,9 @@ setup. The two repos are independent: never merge them.
 
 ### Authentication & roles
 
-- Email/password + **Google sign-in** (Better Auth)
+- Email/password + **Google sign-in** (Better Auth). Password policy on
+  sign-up: minimum 6 characters with one uppercase and one lowercase letter
+  (enforced in the form, the sign-up Server Action, and Better Auth length)
 - Public sign-up offers **customer** and **vendor** only — admin accounts are
   created server-side (see setup guide), never via the form
 - Role-based dashboards with server-side guards (`lib/dashboard-guard.ts`)

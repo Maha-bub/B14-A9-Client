@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { PizzaCard } from "@/components/products/pizza-card"
 import { FEATURED_CATEGORIES, type FeaturedPizza } from "./featured-pizzas"
+import { FadeIn } from "./motion-helpers"
 
 export function FeaturedGrid({ pizzas }: { pizzas: FeaturedPizza[] }) {
   const [category, setCategory] = React.useState<string>("all")
@@ -51,7 +52,9 @@ export function FeaturedGrid({ pizzas }: { pizzas: FeaturedPizza[] }) {
       {visible.length > 0 ? (
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
           {visible.map((pizza) => (
-            <PizzaCard key={pizza.id} pizza={pizza} />
+            <FadeIn key={pizza.id}>
+              <PizzaCard pizza={pizza} />
+            </FadeIn>
           ))}
         </div>
       ) : (

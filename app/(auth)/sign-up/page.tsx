@@ -136,8 +136,14 @@ export default async function SignUpPage({
                             autoComplete="new-password"
                             placeholder="Enter your password"
                             required
-                            minLength={8}
+                            minLength={6}
+                            pattern="(?=.*[a-z])(?=.*[A-Z]).+"
+                            title="Password must be at least 6 characters and include at least one uppercase and one lowercase letter."
                         />
+                        <p className="text-xs leading-relaxed text-muted-foreground">
+                            At least 6 characters, including one uppercase and
+                            one lowercase letter.
+                        </p>
                     </div>
                     <div className="flex items-start gap-2.5">
                         <Checkbox id="terms" name="terms" className="mt-0.5" />

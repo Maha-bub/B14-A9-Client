@@ -10,6 +10,7 @@ export type Product = {
   rating: number
   reviews: number
   deliveryTime: string
+  location: string | null
   isVeg: boolean
   isAvailable?: boolean
   badge: string | null

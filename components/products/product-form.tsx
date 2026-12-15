@@ -35,6 +35,7 @@ export function ProductForm(props: ProductFormProps) {
   const [deliveryTime, setDeliveryTime] = React.useState(
     initial?.deliveryTime ?? "25–35 min"
   )
+  const [location, setLocation] = React.useState(initial?.location ?? "")
   const [badge, setBadge] = React.useState(initial?.badge ?? "")
   const [categories, setCategories] = React.useState(
     initial?.categories.join(", ") ?? ""
@@ -58,6 +59,7 @@ export function ProductForm(props: ProductFormProps) {
       price: Number(price),
       oldPrice: oldPrice.trim() === "" ? null : Number(oldPrice),
       deliveryTime: deliveryTime.trim() || "25–35 min",
+      location: location.trim() === "" ? null : location.trim(),
       badge: badge.trim() === "" ? null : badge.trim(),
       categories: categories
         .split(",")
@@ -199,6 +201,22 @@ export function ProductForm(props: ProductFormProps) {
             className={inputClass}
           />
         </div>
+      </div>
+
+      <div className="space-y-2">
+        <Label htmlFor="location">Location — optional</Label>
+        <Input
+          id="location"
+          value={location}
+          onChange={(e) => setLocation(e.target.value)}
+          maxLength={80}
+          placeholder="e.g. Banani, Dhaka"
+          className={inputClass}
+        />
+        <p className="text-xs text-muted-foreground">
+          Where this pizza is sold from. Customers can filter the menu by
+          location.
+        </p>
       </div>
 
       <div className="space-y-2">

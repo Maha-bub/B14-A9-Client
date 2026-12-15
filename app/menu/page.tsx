@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { ArrowLeft, ArrowRight, Search } from "lucide-react"
+import { ArrowLeft, ArrowRight, MapPin, Search } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { buttonVariants } from "@/components/ui/button"
@@ -13,6 +13,7 @@ import { serverGet } from "@/lib/api-server"
 type MenuSearchParams = {
   category?: string | string[]
   search?: string | string[]
+  location?: string | string[]
   sort?: string | string[]
   minPrice?: string | string[]
   maxPrice?: string | string[]
@@ -42,6 +43,7 @@ export default async function MenuPage({
   const params = await searchParams
   const category = first(params.category)
   const search = first(params.search)
+  const location = first(params.location)
   const sort = first(params.sort)
   const minPrice = first(params.minPrice)
   const maxPrice = first(params.maxPrice)
@@ -50,6 +52,7 @@ export default async function MenuPage({
   const query = new URLSearchParams({ page: String(page), limit: "12" })
   if (category && category !== "all") query.set("category", category)
   if (search) query.set("search", search)
+  if (location) query.set("location", location)
   if (sort) query.set("sort", sort)
   if (minPrice) query.set("minPrice", minPrice)
   if (maxPrice) query.set("maxPrice", maxPrice)
@@ -80,7 +83,7 @@ export default async function MenuPage({
       <form
         method="get"
         action="/menu"
-        className="mt-8 grid gap-4 rounded-2xl bg-card p-4 shadow-sm ring-1 ring-foreground/10 sm:p-5 lg:grid-cols-[1.4fr_1fr_1fr_auto_auto]"
+        className="mt-8 grid gap-4 rounded-2xl bg-card p-4 shadow-sm ring-1 ring-foreground/10 sm:p-5 lg:grid-cols-[1.3fr_1fr_1fr_1fr_auto_auto]"
       >
         <div className="space-y-2">
           <Label htmlFor="search">Search by name</Label>
@@ -95,6 +98,23 @@ export default async function MenuPage({
               type="search"
               placeholder="Pepperoni, margherita…"
               defaultValue={search}
+              className="h-10 pl-9"
+            />
+          </div>
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="location">Location</Label>
+          <div className="relative">
+            <MapPin
+              aria-hidden
+              className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
+            />
+            <Input
+              id="location"
+              name="location"
+              type="text"
+              placeholder="e.g. Banani, Dhaka"
+              defaultValue={location}
               className="h-10 pl-9"
             />
           </div>
@@ -155,7 +175,7 @@ export default async function MenuPage({
             className="h-10"
           />
         </div>
-        <div className="flex flex-wrap items-end gap-2 lg:col-span-5">
+        <div className="flex flex-wrap items-end gap-2 lg:col-span-6">
           <button
             type="submit"
             className={cn(
@@ -199,6 +219,7 @@ export default async function MenuPage({
                   categories: product.categories,
                   vendorName: product.vendorName,
                   isAvailable: product.isAvailable,
+                  location: product.location,
                 }}
               />
             ))}

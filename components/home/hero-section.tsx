@@ -3,6 +3,7 @@ import { ArrowRight, Bike, Flame, Star, Timer } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { buttonVariants } from "@/components/ui/button"
+import { FadeIn } from "./motion-helpers"
 
 export function HeroSection() {
   return (
@@ -20,7 +21,7 @@ export function HeroSection() {
       </div>
 
       <div className="relative mx-auto flex w-full max-w-7xl flex-col items-center gap-12 px-4 pt-16 pb-20 sm:px-6 lg:flex-row lg:pt-24 lg:pb-28">
-        <div className="max-w-xl flex-1 text-center lg:text-left">
+        <FadeIn className="max-w-xl flex-1 text-center lg:text-left">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-medium ring-1 ring-white/15 backdrop-blur">
             <Flame className="size-3.5 text-[#F2B705]" aria-hidden />
             Wood-fired ovens, fresh daily
@@ -70,9 +71,12 @@ export function HeroSection() {
             <span className="size-1 rounded-full bg-white/30" aria-hidden />
             <span>12,000+ pizzas delivered</span>
           </div>
-        </div>
+        </FadeIn>
 
-        <div className="relative w-full max-w-sm flex-1 lg:max-w-md">
+        <FadeIn
+          delay={0.15}
+          className="relative w-full max-w-sm flex-1 lg:max-w-md"
+        >
           <div className="absolute -top-5 right-6 z-10 flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-[#211510] shadow-lg">
             <Bike className="size-4 text-[#E4572E]" aria-hidden />
             30 min delivery
@@ -120,7 +124,7 @@ export function HeroSection() {
               <ArrowRight aria-hidden />
             </Link>
           </div>
-        </div>
+        </FadeIn>
       </div>
     </section>
   )
