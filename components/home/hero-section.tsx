@@ -16,8 +16,8 @@ export function HeroSection() {
               "url(https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=2400&auto=format&fit=crop)",
           }}
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#211510]/95 via-[#211510]/75 to-[#211510]/35" />
-        <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-background to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-r from-[#211510]/95 via-[#211510]/75 to-[#211510]/35" />
+        <div className="absolute inset-x-0 bottom-0 h-28 bg-linear-to-t from-background to-transparent" />
       </div>
 
       <div className="relative mx-auto flex w-full max-w-7xl flex-col items-center gap-12 px-4 pt-16 pb-20 sm:px-6 lg:flex-row lg:pt-24 lg:pb-28">
