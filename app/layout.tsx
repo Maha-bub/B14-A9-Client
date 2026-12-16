@@ -1,3 +1,4 @@
+import type { Metadata } from "next"
 import { Geist, Geist_Mono } from "next/font/google"
 
 import "./globals.css"
@@ -14,6 +15,15 @@ const fontMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
 })
+
+export const metadata: Metadata = {
+  title: {
+    default: "PizzaHub — Wood-fired pizza marketplace",
+    template: "%s | PizzaHub",
+  },
+  description:
+    "Order wood-fired pizza from local vendors, track your order live, or open your own PizzaHub storefront.",
+}
 
 export default function RootLayout({
   children,
