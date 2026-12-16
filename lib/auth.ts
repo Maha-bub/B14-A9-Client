@@ -45,6 +45,15 @@ export const auth = betterAuth({
       },
     },
   },
+  account: {
+    accountLinking: {
+      // Google emails are verified by Google, so allow linking a Google
+      // sign-in to an existing email/password account with the same email
+      // instead of failing with `unable_to_link_account`.
+      enabled: true,
+      trustedProviders: ["google"],
+    },
+  },
   emailAndPassword: {
     enabled: true,
     autoSignIn: true,
