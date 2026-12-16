@@ -123,8 +123,7 @@ export type ApiResponse<T> = {
 }
 
 export const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_BASE_URL ||
-  "https://b14-a9-server-eta.vercel.app"
+  process.env.NEXT_PUBLIC_API_BASE_URL || "https://b14-a9-server-eta.vercel.app"
 
 /** Browser-side call to the Express backend, forwarding the session cookie. */
 export async function clientApi<T>(
@@ -148,6 +147,12 @@ export async function clientApi<T>(
 
 /** Clears the backend JWT httpOnly cookie (best-effort, never throws). */
 export async function clearAccessToken(): Promise<void> {
+  try {
+    // Allow the next login in this tab to request a fresh JWT.
+    window.sessionStorage.removeItem("ph-jwt-requested")
+  } catch {
+    // Non-browser environment — ignore.
+  }
   try {
     await fetch(`${API_BASE_URL}/api/auth/logout`, {
       method: "POST",

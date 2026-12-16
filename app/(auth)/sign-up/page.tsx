@@ -41,7 +41,14 @@ export default async function SignUpPage({
     searchParams: Promise<{ error?: string | string[] }>
 }) {
     const params = await searchParams
-    const error = typeof params.error === "string" ? params.error : undefined
+    // Better Auth may append its own &error=<code> to our ?error=<message>,
+    // making this an array — show our (first) message.
+    const error =
+        typeof params.error === "string"
+            ? params.error
+            : Array.isArray(params.error)
+              ? params.error[0]
+              : undefined
 
     const session = await auth.api.getSession({
         headers: await headers(),
