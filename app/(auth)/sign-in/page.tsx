@@ -20,7 +20,7 @@ import {
 import { Checkbox } from "@/components/ui/checkbox"
 import { Label } from "@/components/ui/label"
 import { Separator } from "@/components/ui/separator"
-import { auth } from "@/lib/auth"
+import { getAuth } from "@/lib/auth"
 import { getSafeCallbackUrl } from "@/lib/safe-callback"
 
 export default async function SignInPage({
@@ -42,6 +42,7 @@ export default async function SignInPage({
         : undefined
   const callbackURL = getSafeCallbackUrl(params.callbackURL)
 
+  const auth = getAuth()
   const session = await auth.api.getSession({
     headers: await headers(),
   })

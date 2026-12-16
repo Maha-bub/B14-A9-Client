@@ -1,7 +1,7 @@
 import { headers } from "next/headers"
 import { redirect } from "next/navigation"
 
-import { auth } from "@/lib/auth"
+import { getAuth } from "@/lib/auth"
 import {
   getDashboardHref,
   normalizeRole,
@@ -9,6 +9,7 @@ import {
 } from "@/lib/dashboard-roles"
 
 export async function requireSessionUser(callbackPath: string) {
+  const auth = getAuth()
   const session = await auth.api.getSession({
     headers: await headers(),
   })

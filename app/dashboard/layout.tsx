@@ -5,13 +5,14 @@ import { DashboardPageHeader } from "@/components/dashboard/dashboard-page-heade
 import { DashboardSidebar } from "@/components/dashboard/dashboard-sidebar"
 import type { SessionUser } from "@/components/layout/session-user"
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar"
-import { auth } from "@/lib/auth"
+import { getAuth } from "@/lib/auth"
 
 export default async function DashboardLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  const auth = getAuth()
   const session = await auth.api.getSession({
     headers: await headers(),
   })

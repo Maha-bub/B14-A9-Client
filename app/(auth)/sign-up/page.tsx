@@ -33,7 +33,7 @@ import {
     SelectValue,
 } from "@/components/ui/select"
 import { Separator } from "@/components/ui/separator"
-import { auth } from "@/lib/auth"
+import { getAuth } from "@/lib/auth"
 
 export default async function SignUpPage({
     searchParams,
@@ -50,6 +50,7 @@ export default async function SignUpPage({
               ? params.error[0]
               : undefined
 
+    const auth = getAuth()
     const session = await auth.api.getSession({
         headers: await headers(),
     })

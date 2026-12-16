@@ -6,7 +6,7 @@ import { ArrowLeft, Bike, MapPin, Star, Store } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { buttonVariants } from "@/components/ui/button"
 import { AddToCartButton } from "@/components/products/add-to-cart-button"
-import { auth } from "@/lib/auth"
+import { getAuth } from "@/lib/auth"
 import type { Product } from "@/lib/api"
 import { serverGet } from "@/lib/api-server"
 
@@ -18,6 +18,7 @@ export default async function PizzaDetailPage({
   const { id } = await params
 
   // Private page: anonymous visitors must sign in first (and return here).
+  const auth = getAuth()
   const session = await auth.api.getSession({
     headers: await headers(),
   })

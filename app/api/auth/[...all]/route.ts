@@ -1,5 +1,13 @@
-import { toNextJsHandler } from "better-auth/next-js"
+import { getAuth } from "@/lib/auth"
 
-import { auth } from "@/lib/auth"
+/**
+ * Per-request handler via getAuth() so a serverless instance whose Mongo
+ * client was closed self-heals by recreating client + auth (see lib/auth.ts).
+ */
+export async function GET(request: Request) {
+  return getAuth().handler(request)
+}
 
-export const { GET, POST } = toNextJsHandler(auth.handler)
+export async function POST(request: Request) {
+  return getAuth().handler(request)
+}

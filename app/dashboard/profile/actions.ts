@@ -3,7 +3,7 @@
 import { headers } from "next/headers"
 import { redirect } from "next/navigation"
 
-import { auth } from "@/lib/auth"
+import { getAuth } from "@/lib/auth"
 import { requireSessionUser } from "@/lib/dashboard-guard"
 
 function getErrorMessage(error: unknown, fallback: string) {
@@ -56,7 +56,7 @@ export async function updateProfileAction(formData: FormData) {
   }
 
   try {
-    await auth.api.updateUser({
+    await getAuth().api.updateUser({
       body: { name, image: imageValue },
       headers: await headers(),
     })

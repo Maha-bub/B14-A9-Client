@@ -3,7 +3,7 @@
 import { headers } from "next/headers"
 import { redirect } from "next/navigation"
 
-import { auth } from "@/lib/auth"
+import { getAuth } from "@/lib/auth"
 import { getSafeCallbackUrl } from "@/lib/safe-callback"
 
 // Public sign-up never creates admins; anything else falls back to customer.
@@ -62,7 +62,7 @@ export async function signUpAction(formData: FormData) {
   }
 
   try {
-    await auth.api.signUpEmail({
+    await getAuth().api.signUpEmail({
       body: {
         name: data.name ?? "",
         email: data.email ?? "",
@@ -100,7 +100,7 @@ export async function googleSignInAction(formData: FormData) {
   let googleUrl: string | undefined
 
   try {
-    const result = await auth.api.signInSocial({
+    const result = await getAuth().api.signInSocial({
       body: {
         provider: "google",
         callbackURL: withToastParam(callbackURL, "signed-in"),
@@ -136,7 +136,7 @@ export async function signInAction(formData: FormData) {
   const callbackUrl = getSafeCallbackUrl(data.callbackURL)
 
   try {
-    await auth.api.signInEmail({
+    await getAuth().api.signInEmail({
       body: {
         email: data.email ?? "",
         password: data.password ?? "",

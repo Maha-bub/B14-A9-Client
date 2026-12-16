@@ -1,7 +1,7 @@
 import { headers } from "next/headers"
 import Link from "next/link"
 
-import { auth } from "@/lib/auth"
+import { getAuth } from "@/lib/auth"
 import { getDashboardHref } from "@/lib/dashboard-roles"
 import { NAV_LINKS, type NavLink } from "@/lib/nav-links"
 import { cn } from "@/lib/utils"
@@ -14,6 +14,7 @@ import { ProfileMenu } from "./profile-menu"
 import type { SessionUser } from "./session-user"
 
 export async function Header() {
+  const auth = getAuth()
   const session = await auth.api.getSession({
     headers: await headers(),
   })
