@@ -7,6 +7,7 @@ import { toast } from "sonner"
 
 import { authClient } from "@/lib/auth-client"
 import { clearAccessToken } from "@/lib/api"
+import { clearFrontendTokenAction } from "@/lib/auth-token-actions"
 import { getDashboardHref } from "@/lib/dashboard-roles"
 import { Button } from "@/components/ui/button"
 import {
@@ -36,6 +37,7 @@ export function ProfileMenu({ user }: { user: SessionUser }) {
         return
       }
       await clearAccessToken()
+      await clearFrontendTokenAction().catch(() => undefined)
       toast.success("Signed out", {
         description: "You have been signed out",
       })
