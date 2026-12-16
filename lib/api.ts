@@ -123,7 +123,8 @@ export type ApiResponse<T> = {
 }
 
 export const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5000"
+  process.env.NEXT_PUBLIC_API_BASE_URL ||
+  "https://b14-a9-server-eta.vercel.app"
 
 /** Browser-side call to the Express backend, forwarding the session cookie. */
 export async function clientApi<T>(

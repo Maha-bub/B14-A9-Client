@@ -174,7 +174,7 @@ npm.cmd install
 | `BETTER_AUTH_SECRET`                                      | ✅               | Must **match the backend's** `BETTER_AUTH_SECRET` (consumed by Better Auth internally — don't delete it as "unused") |
 | `BETTER_AUTH_BASE_URL`                                    | ✅               | e.g. `http://localhost:3000`                                                                                         |
 | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET`               | for Google login | OAuth client; redirect URI `http://localhost:3000/api/auth/callback/google`                                          |
-| `NEXT_PUBLIC_API_BASE_URL`                                | ✅               | Backend base URL, default `http://localhost:5000`                                                                    |
+| `NEXT_PUBLIC_API_BASE_URL`                                | ✅               | Backend base URL, default `https://b14-a9-server-eta.vercel.app` (local dev: set env to `http://localhost:5000`)                                                                    |
 | `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`, `STRIPE_SECRET_KEY` | —                | Currently unused by the frontend (Premium is backend-driven); present for future use                                 |
 
 ### 4. Create the first admin account
@@ -244,7 +244,8 @@ only protection.
 ## 🌍 Deployment Notes
 
 - Set `BETTER_AUTH_BASE_URL` to the deployed origin and
-  `NEXT_PUBLIC_API_BASE_URL` to the deployed backend URL (must be reachable
+  `NEXT_PUBLIC_API_BASE_URL` to the deployed backend URL — production:
+  `https://b14-a9-server-eta.vercel.app` (must be reachable
   from both server components and browsers, with credentials/CORS allowed —
   see backend `FRONTEND_URL`).
 - Better Auth cookies default to `SameSite=Lax`; cross-site production
